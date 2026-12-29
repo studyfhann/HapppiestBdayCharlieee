@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>happiest bdayy charliiii</title>
+<meta name="claude:search" content="An interactive birthday card for Charliiii in English with a casual Gen Z tone. Open a gift, blow out candles, pop balloons for wishes, then read a note with confetti and music.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#141218;--ink:#fff6e9;--pink:#ff8fd1;--yellow:#d7ff5f;--mint:#7ee8c4;--paper:#fff6e9;--dark:#141218;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 "Space Grotesk",system-ui,sans-serif;text-align:center;transition:background .8s;overflow-x:hidden}
+body.gelap{background:#050407}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+section{display:none;min-height:92vh;max-width:520px;margin:auto;padding:32px 20px;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+section.on{display:flex}
+h1,h2{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,11vw,3.6rem);color:var(--yellow)}
+h2{font-size:1.9rem}
+p{margin:0}
+button{font:700 1rem "Space Grotesk",system-ui,sans-serif;border:0;border-radius:99px;padding:14px 28px;background:var(--pink);color:var(--dark);cursor:pointer;box-shadow:0 5px 0 #b83b70}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #b83b70}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+[hidden]{display:none!important}
+#kado{background:none;box-shadow:none;font-size:9rem;padding:0;animation:goyang 1.6s infinite}
+@keyframes goyang{0%,60%,100%{rotate:0deg}70%{rotate:-9deg}80%{rotate:9deg}90%{rotate:-5deg}}
+.kue{position:relative;width:260px;height:230px}
+.lapis{position:absolute;left:0;right:0;bottom:0;height:80px;background:var(--pink);border-radius:18px;border-top:18px solid var(--paper)}
+.lapis.atas{left:35px;right:35px;bottom:80px;height:70px;background:var(--mint)}
+.lilin{position:absolute;bottom:150px;width:18px;height:50px;padding:0;border-radius:5px;box-shadow:none;background:repeating-linear-gradient(45deg,#ffd25e 0 6px,#fff 6px 12px)}
+.lilin::after{content:"";position:absolute;left:1px;bottom:54px;width:16px;height:26px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#ffb02e;box-shadow:0 0 22px 8px #ffb02e99;animation:api .3s infinite alternate}
+@keyframes api{to{scale:.85 1.12}}
+.lilin.mati::after{display:none}
+.balon-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.balon{width:86px;height:106px;border-radius:50%;padding:0;font-size:1.6rem;box-shadow:inset -10px -12px 0 #0002;animation:naik 2.4s ease-in-out infinite alternate}
+@keyframes naik{to{translate:0 -14px}}
+.balon.pecah{visibility:hidden}
+#doa{min-height:7em;font-size:1.1rem}
+.surat{background:var(--paper);color:var(--dark);border-radius:8px;padding:26px 22px;text-align:left;rotate:-1deg;white-space:pre-line;min-height:340px;width:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<section class="on">
+  <p>hi, pretty. it's delivery for</p>
+  <h1>chachaaa</h1>
+  <button id="kado" aria-label="Open the gift">🎁</button>
+  <p>tap it. sound on.</p>
+</section>
+
+<section>
+  <h2 id="judulKue">ok, let's make a wish</h2>
+  <p id="petunjuk">be delulu about it. then tap each candle yaww😉</p>
+  <div class="kue">
+    <div class="lapis"></div><div class="lapis atas"></div>
+    <button class="lilin" style="left:70px" aria-label="Blow out candle 1"></button>
+    <button class="lilin" style="left:121px" aria-label="Blow out candle 2"></button>
+    <button class="lilin" style="left:172px" aria-label="Blow out candle 3"></button>
+  </div>
+  <button id="keBalon" hidden>next</button>
+</section>
+
+<section>
+  <h2>pop these</h2>
+  <p>each one has a wish for ur new era.</p>
+  <div class="balon-wrap">
+    <button class="balon" style="background:#ff6fa5" data-d="health: maxed out. no more getting sick, and always enjoy moments with healhty n happy.">🌷</button>
+    <button class="balon" style="background:#ffd25e;animation-delay:.4s" data-d="may ur peace be unbothered and ur smile stay on.">☀️</button>
+    <button class="balon" style="background:#7ee8c4;animation-delay:.8s" data-d="u dont have to be perfect. just keep going, ur doing fine fr.">⭐</button>
+    <button class="balon" style="background:#a99bff;animation-delay:1.2s" data-d="may the money come in and the drama stay out.">🌙</button>
+  </div>
+  <p id="doa" aria-live="polite"></p>
+  <button id="keSurat" hidden>one more thing</button>
+</section>
+
+<section>
+  <h2>happiest bdayy my pretty bestie</h2>
+  <div class="surat" id="surat"></div>
+  <button id="lagi">run it back</button>
+</section>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const bagian=$$('section');
+const ke=i=>{bagian.forEach((s,n)=>s.classList.toggle('on',n===i));scrollTo(0,0)};
+
+const c=$('#fx'),g=c.getContext('2d');let p=[],jalan=false;
+function ledak(x=innerWidth/2,y=innerHeight/3,n=90){
+  c.width=innerWidth;c.height=innerHeight;
+  for(let i=0;i<n;i++){const a=Math.random()*6.28,v=2+Math.random()*7;
+    p.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,u:90,w:['#ff6fa5','#ffd25e','#7ee8c4','#a99bff','#fff'][i%5]})}
+  if(!jalan){jalan=true;gambar()}
+}
+function gambar(){
+  g.clearRect(0,0,c.width,c.height);
+  p=p.filter(q=>q.u-->0);
+  p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.18;q.vx*=.98;g.globalAlpha=Math.min(1,q.u/30);g.fillStyle=q.w;g.fillRect(q.x,q.y,7,10)});
+  if(p.length)requestAnimationFrame(gambar);else jalan=false;
+}
+
+let ac;
+function nada(f,t,d){
+  const o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+t;
+  o.type='triangle';o.frequency.value=f;
+  v.gain.setValueAtTime(.18,s);v.gain.exponentialRampToValueAtTime(.001,s+d);
+  o.connect(v).connect(ac.destination);o.start(s);o.stop(s+d);
+}
+function lagu(){
+  if(!ac)return;
+  let t=0;
+  [[392,.3],[392,.2],[440,.5],[392,.5],[523,.5],[494,.9],[392,.3],[392,.2],[440,.5],[392,.5],[587,.5],[523,.9],[392,.3],[392,.2],[784,.5],[659,.5],[523,.5],[494,.5],[440,.8],[698,.3],[698,.2],[659,.5],[523,.5],[587,.5],[523,1.2]]
+  .forEach(([f,d])=>{nada(f,t,d*1.1);t+=d});
+}
+
+$('#kado').onclick=()=>{
+  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  ledak();ke(1);document.body.classList.add('gelap');
+};
+$$('.lilin').forEach(l=>l.onclick=()=>{
+  l.classList.add('mati');
+  if($$('.lilin.mati').length===3&&$('#keBalon').hidden){
+    document.body.classList.remove('gelap');
+    $('#judulKue').textContent='manifested.';
+    $('#petunjuk').textContent='happy level up, charliiii';
+    $('#keBalon').hidden=false;ledak(undefined,undefined,160);lagu();
+  }
+});
+$('#keBalon').onclick=()=>ke(2);
+$$('.balon').forEach(b=>b.onclick=()=>{
+  const r=b.getBoundingClientRect();ledak(r.x+r.width/2,r.y+r.height/2,30);
+  $('#doa').textContent=b.dataset.d;b.classList.add('pecah');
+  if($$('.balon.pecah').length===4)$('#keSurat').hidden=false;
+});
+
+const isi=`Dear, charlie,
+
+happy birthday, my lovelyyy fienss. lowkey really glad u exist.
+
+laughing at nothing or just eating snacks, time with u is always a good one<3
+
+I wish this year is kind to u. u deserve every love in this world and after💐.
+
+now, go enjoy ur day🎂
+may u always surounded with happiness and kind ppl🫂🌻💖
+
+with love,
+- hann`;
+let ketik;
+$('#keSurat').onclick=()=>{
+  ke(3);const h=Array.from(isi);let i=0;clearInterval(ketik);
+  ketik=setInterval(()=>{$('#surat').textContent=h.slice(0,++i).join('');if(i>=h.length){clearInterval(ketik);ledak()}},35);
+};
+$('#lagi').onclick=()=>{
+  [0,400,800].forEach(t=>setTimeout(()=>ledak(Math.random()*innerWidth,Math.random()*innerHeight*.6),t));lagu();
+};
+</script>
+</body>
+</html>
